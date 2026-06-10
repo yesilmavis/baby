@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Für Asli ❤️</title>
+    <style>
+        /* =========================================
+           HINTERGRUND & ALLGEMEINES
+           ========================================= */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background-color: #ffd6e0;
+            background-image: url('background.jpg'); 
+            background-size: 200px;
+            background-repeat: repeat;
+        }
+
+        /* Dieser Wrapper garantiert, dass der Becher immer im Vordergrund ist */
+        .content-wrapper {
+            position: relative;
+            z-index: 50; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* =========================================
+           BUBBLE TEA BECHER
+           ========================================= */
+        .bubble-tea-container {
+            position: relative;
+        }
+
+        .straw {
+            position: absolute;
+            width: 25px;
+            height: 350px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ff4d6d,
+                #ff4d6d 15px,
+                #ffffff 15px,
+                #ffffff 30px
+            );
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%) rotate(12deg);
+            border-radius: 10px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .cup {
+            position: relative;
+            width: 220px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 6px solid rgba(255, 255, 255, 0.9);
+            border-radius: 10px 10px 120px 120px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px); /* Für Safari */
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            z-index: 2;
+        }
+
+        .liquid {
+            width: 100%;
+            height: 85%;
+            background: #d4a373; /* Milk Tea Farbe */
+            border-radius: 0 0 110px 110px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-content: flex-end;
+            padding-bottom: 25px;
+            gap: 6px;
+            padding-left: 20px;
+            padding-right: 20px;
+            box-sizing: border-box;
+        }
+
+        /* =========================================
+           TAPIOKA PERLEN
+           ========================================= */
+        .boba {
+            width: 34px;
+            height: 34px;
+            background-color: #1a1a1a;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: inset -5px -5px 10px rgba(255,255,255,0.3), 
+                        2px 2px 5px rgba(0,0,0,0.4);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .boba:hover {
+            transform: scale(1.25) translateY(-10px);
+            background-color: #2b2b2b;
+        }
+
+        /* =========================================
+           FOTO ALBUM POPUP (MODAL)
+           ========================================= */
+        .modal {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 85%;
+            max-height: 85%;
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 70vh; /* Größeres Bild, da kein Text mehr da ist */
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .close-btn:hover {
+            background: #ff2a55;
+        }
+
+        /* =========================================
+           EXTRA: FLIEGENDE HERZEN
+           ========================================= */
+        #hearts-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; 
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            bottom: -50px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-120vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="content-wrapper">
+        <h1>Für meine Traumfrau ❤️</h1>
+
+        <div class="bubble-tea-container">
+            <div class="straw"></div>
+            <div class="cup">
+                <div class="liquid" id="liquid">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="photo-modal">
+        <div class="modal-content">
+            <img id="modal-img" src="" alt="Unser Foto">
+            <button class="close-btn" onclick="closeModal()">Zurück zum Bubble Tea</button>
+        </div>
+    </div>
+
+    <script>
+        const liquid = document.getElementById('liquid');
+        const modal = document.getElementById('photo-modal');
+        const modalImg = document.getElementById('modal-img');
+
+        // Erstellt automatisch 12 Perlen verknüpft mit 1.jpg bis 12.jpg
+        if(liquid) {
+            for (let i = 1; i <= 12; i++) {
+                const boba = document.createElement('div');
+                boba.classList.add('boba');
+                
+                // Leichte Größenunterschiede für den echten Bubble Tea Look
+                const size = 30 + Math.random() * 8; 
+                boba.style.width = size + 'px';
+                boba.style.height = size + 'px';
+
+                // Klick auf die Perle öffnet das jeweilige Bild (z.B. "1.jpg")
+                boba.addEventListener('click', () => {
+                    modalImg.src = i + '.jpg';
+                    modal.classList.add('show');
+                });
+
+                liquid.appendChild(boba);
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+        }
+
+        // Schließen, wenn man neben das Bild klickt
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Herzen generieren
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            if(heartsContainer) {
+                for(let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '❤️';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                        heartsContainer.appendChild(heart);
+                    }, i * 300);
+                }
+            }
+        }
+        createHearts();
+    </script>
+</body>
+</html>
